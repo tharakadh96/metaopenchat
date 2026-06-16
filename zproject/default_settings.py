@@ -424,12 +424,12 @@ DEVELOPMENT_DISABLE_PUSH_BOUNCER_DOMAIN_CHECK = False
 #    one or a handful of realms, though they might on an installation
 #    like Zulip Cloud or to work around a problem on another server.
 
-NOTIFICATION_BOT = "notification-bot@zulip.com"
-EMAIL_GATEWAY_BOT = "emailgateway@zulip.com"
+NOTIFICATION_BOT = "notification-bot@metarealm.com"
+EMAIL_GATEWAY_BOT = "emailgateway@metarealm.com"
 NAGIOS_SEND_BOT = "nagios-send-bot@zulip.com"
 NAGIOS_RECEIVE_BOT = "nagios-receive-bot@zulip.com"
-WELCOME_BOT = "welcome-bot@zulip.com"
-REMINDER_BOT = "reminder-bot@zulip.com"
+WELCOME_BOT = "welcome-bot@metarealm.com"
+REMINDER_BOT = "reminder-bot@metarealm.com"
 
 # The following bots are optional system bots not enabled by
 # default.  The default ones are defined in INTERNAL_BOTS, in settings.py.

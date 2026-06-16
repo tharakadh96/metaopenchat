@@ -57,7 +57,7 @@ const markdown_help_rows = [
         markdown: ":heart:",
     },
     {
-        markdown: `[${$t({defaultMessage: "Zulip website"})}](https://zulip.org)`,
+        markdown: `[${$t({defaultMessage: "meta website"})}](https://zulip.org)`,
         usage_html: format_usage_html("Ctrl", "Shift", "L"),
     },
     {

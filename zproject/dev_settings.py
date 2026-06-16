@@ -4,7 +4,7 @@ import pwd
 from scripts.lib.zulip_tools import deport
 from zproject.settings_types import SCIMConfigDict
 
-ZULIP_ADMINISTRATOR = "desdemona+admin@zulip.com"
+ZULIP_ADMINISTRATOR = "admin@metarealm.com"
 
 # Initiatize TEST_SUITE early, so other code can rely on the setting.
 TEST_SUITE = os.getenv("ZULIP_TEST_SUITE") == "true"
@@ -24,28 +24,19 @@ FORWARD_ADDRESS_CONFIG_FILE = "var/forward_address.ini"
 # Check if test_settings.py set EXTERNAL_HOST.
 external_host_env = os.getenv("EXTERNAL_HOST")
 if external_host_env is None:
-    if IS_DEV_DROPLET:
-        # For our droplets, we use the hostname (eg github_username.zulipdev.org) by default.
-        # Note that this code is duplicated in run-dev.
-        EXTERNAL_HOST = os.uname()[1].lower() + ":9991"
-    else:
-        # For local development environments, we use localhost by
-        # default, via the "zulipdev.com" hostname.
-        EXTERNAL_HOST = "zulipdev.com:9991"
-        # Serve the main dev realm at the literal name "localhost",
-        # so it works out of the box even when not on the Internet.
-        REALM_HOSTS = {
-            "zulip": "localhost:9991",
-        }
+    EXTERNAL_HOST = "metachatopen.metarealm.com"
+    REALM_HOSTS = {
+        "metaopenchat": "metachatopen.metarealm.com",
+    }
 else:
     EXTERNAL_HOST = external_host_env
     REALM_HOSTS = {
-        "zulip": EXTERNAL_HOST,
+        "metaopenchat": EXTERNAL_HOST,
     }
 
 EXTERNAL_HOST_WITHOUT_PORT = deport(EXTERNAL_HOST)
 
-FAKE_EMAIL_DOMAIN = "zulipdev.com"
+FAKE_EMAIL_DOMAIN = "metarealm.com"
 
 ALLOWED_HOSTS = ["*"]
 
@@ -73,16 +64,17 @@ if os.getenv("BEHIND_HTTPS_PROXY"):
     CSRF_TRUSTED_ORIGINS = [EXTERNAL_URI_SCHEME + EXTERNAL_HOST]
 
 EMAIL_GATEWAY_PATTERN = "%s@" + EXTERNAL_HOST_WITHOUT_PORT
-NOTIFICATION_BOT = "notification-bot@zulip.com"
-EMAIL_GATEWAY_BOT = "emailgateway@zulip.com"
-PHYSICAL_ADDRESS = "Zulip Headquarters, 123 Octo Stream, South Pacific Ocean"
-STAFF_SUBDOMAIN = "zulip"
+NOTIFICATION_BOT = "notification-bot@metarealm.com"
+EMAIL_GATEWAY_BOT = "emailgateway@metarealm.com"
+PHYSICAL_ADDRESS = "metarealm, Inc."
+STAFF_SUBDOMAIN = "metaopenchat"
 EXTRA_INSTALLED_APPS = ["zilencer", "analytics", "corporate"]
 # Disable Camo in development
 CAMO_URI = ""
 KATEX_SERVER = False
 
-TORNADO_PORTS = [9993]
+TORNADO_PORTS = [4012]
+INSTALLATION_NAME = "metaopenchat"
 
 OPEN_REALM_CREATION = True
 WEB_PUBLIC_STREAMS_ENABLED = True
@@ -192,7 +184,7 @@ LANDING_PAGE_NAVBAR_MESSAGE: str | None = "Our exciting announcement <a href='#'
 USE_X_FORWARDED_PORT = True
 
 # Override the default SAML entity ID
-SOCIAL_AUTH_SAML_SP_ENTITY_ID = "http://localhost:9991"
+SOCIAL_AUTH_SAML_SP_ENTITY_ID = "http://localhost:4010"
 if IS_DEV_DROPLET:
     SOCIAL_AUTH_SAML_SP_ENTITY_ID = EXTERNAL_URI_SCHEME + "zulip." + EXTERNAL_HOST
 
@@ -219,7 +211,7 @@ ZULIP_SERVICE_SUBMIT_USAGE_STATISTICS = True
 # for quicker testing of the feature.
 RESOLVE_TOPIC_UNDO_GRACE_PERIOD_SECONDS = 5
 
-# In a dev environment, 'zulipdev.com:9991' is used to access the landing page.
+# In a dev environment, 'zulipdev.com:4010' is used to access the landing page.
 # See: https://zulip.readthedocs.io/en/latest/subsystems/realms.html#working-with-subdomains-in-development-environment
 ROOT_DOMAIN_LANDING_PAGE = True
 

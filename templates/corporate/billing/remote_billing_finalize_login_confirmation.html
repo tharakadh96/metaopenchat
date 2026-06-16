@@ -6,7 +6,7 @@
     {% if next_page and next_page == "deactivate" %}
     Log in to deactivate registration for {{ host }} | Zulip
     {% else %}
-    Log in to Zulip plan management for {{ host }} | Zulip
+    Log in to meta plan management for {{ host }} | Zulip
     {% endif %}
 </title>
 {% endblock %}
@@ -18,7 +18,7 @@
             {% if next_page and next_page == "deactivate" %}
             <h1>Log in to deactivate registration for<br/>{{ host }}</h1>
             {% else %}
-            <h1>Log in to Zulip plan management for<br/>{{ host }}</h1>
+            <h1>Log in to meta plan management for<br/>{{ host }}</h1>
             {% endif %}
         </div>
         <div class="white-box">

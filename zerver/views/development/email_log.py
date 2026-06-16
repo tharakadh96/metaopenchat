@@ -65,9 +65,9 @@ def generate_all_emails(request: HttpRequest) -> HttpResponse:
         client = Client()
 
         # write fake data for all variables
-        registered_email = "hamlet@zulip.com"
-        unregistered_email_1 = "new-person@zulip.com"
-        unregistered_email_2 = "new-person-2@zulip.com"
+        registered_email = "hamlet@metarealm.com"
+        unregistered_email_1 = "new-person@metarealm.com"
+        unregistered_email_2 = "new-person-2@metarealm.com"
         invite_expires_in_minutes = INVITATION_LINK_VALIDITY_MINUTES
         realm = get_realm("zulip")
         other_realm = Realm.objects.exclude(string_id="zulip").first()
@@ -128,7 +128,7 @@ def generate_all_emails(request: HttpRequest) -> HttpResponse:
         # Verification for new email
         result = client.patch(
             "/json/settings",
-            urlencode({"email": "hamlets-new@zulip.com"}),
+            urlencode({"email": "hamlets-new@metarealm.com"}),
             content_type="application/x-www-form-urlencoded",
             HTTP_HOST=realm.host,
         )
@@ -154,11 +154,11 @@ def generate_all_emails(request: HttpRequest) -> HttpResponse:
         enqueue_welcome_emails(user_profile)
 
         # Initial email with new account information for admin user
-        send_account_registered_email(get_user_by_delivery_email("iago@zulip.com", realm))
+        send_account_registered_email(get_user_by_delivery_email("iago@metarealm.com", realm))
 
         # Onboarding emails for admin user
         enqueue_welcome_emails(
-            get_user_by_delivery_email("iago@zulip.com", realm), realm_creation=True
+            get_user_by_delivery_email("iago@metarealm.com", realm), realm_creation=True
         )
 
         # Realm reactivation email

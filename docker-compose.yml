@@ -1,0 +1,84 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: zulip/zulip-postgresql:16
+    environment:
+      POSTGRES_DB: zulip
+      POSTGRES_USER: zulip
+      POSTGRES_PASSWORD: zulip
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zulip"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  memcached:
+    image: memcached:alpine
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: zulip
+      RABBITMQ_DEFAULT_PASS: zulip
+      RABBITMQ_DEFAULT_VHOST: /
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: metaopenchat:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      memcached:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+    environment:
+      EXTERNAL_HOST: metachatopen.metarealm.com
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: zulip
+      DB_USER: zulip
+      DB_PASSWORD: zulip
+      REDIS_HOST: redis
+      MEMCACHED_HOST: memcached
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: zulip
+      RABBITMQ_PASSWORD: zulip
+      ADMIN_EMAIL: admin@metarealm.com
+      ADMIN_PASSWORD: Admin123!
+    ports:
+      - "4010:4010"
+    volumes:
+      - uploads:/app/var/uploads
+      - logs:/app/var/log
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  uploads:
+  logs:

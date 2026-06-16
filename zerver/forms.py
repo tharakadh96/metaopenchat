@@ -63,7 +63,7 @@ MIT_VALIDATION_ERROR = Markup(
     "That user does not exist at MIT or is a"
     ' <a href="https://ist.mit.edu/email-lists">mailing list</a>.'
     " If you want to sign up an alias for Zulip,"
-    ' <a href="mailto:support@zulip.com">contact us</a>.'
+    ' <a href="mailto:support@metarealm.com">contact us</a>.'
 )
 
 INVALID_ACCOUNT_CREDENTIALS_ERROR = gettext_lazy("Incorrect email or password.")

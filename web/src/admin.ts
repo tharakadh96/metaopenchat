@@ -37,7 +37,7 @@ const admin_settings_label = {
     // Organization settings
     realm_new_stream_announcements_stream: $t({defaultMessage: "New channel announcements"}),
     realm_signup_announcements_stream: $t({defaultMessage: "New user announcements"}),
-    realm_zulip_update_announcements_stream: $t({defaultMessage: "Zulip update announcements"}),
+    realm_zulip_update_announcements_stream: $t({defaultMessage: "meta update announcements"}),
     realm_moderation_request_channel: $t({defaultMessage: "Moderation requests"}),
     realm_media_preview_size: $t({
         defaultMessage: "Size of images and videos in messages",

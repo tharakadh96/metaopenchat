@@ -357,7 +357,7 @@ DATABASES: dict[str, dict[str, Any]] = {
         "PASSWORD": "",
         # Host = '' => connect to localhost by default
         "HOST": "",
-        "CONN_MAX_AGE": 600,
+        "CONN_MAX_AGE": 60,
         "OPTIONS": {
             "connection_factory": TimeTrackingConnection,
             "cursor_factory": TimeTrackingCursor,
@@ -590,7 +590,7 @@ if PRODUCTION:
         },
     ]
 
-INTERNAL_BOT_DOMAIN = "zulip.com"
+INTERNAL_BOT_DOMAIN = "metarealm.com"
 
 ########################################################################
 # CAMO HTTPS CACHE CONFIGURATION
@@ -1266,9 +1266,9 @@ if PRODUCTION:
 PROFILE_ALL_REQUESTS = False
 
 CROSS_REALM_BOT_EMAILS = {
-    "notification-bot@zulip.com",
-    "welcome-bot@zulip.com",
-    "emailgateway@zulip.com",
+    "notification-bot@metarealm.com",
+    "welcome-bot@metarealm.com",
+    "emailgateway@metarealm.com",
 }
 
 MOBILE_NOTIFICATIONS_SHARDS = int(

@@ -28,7 +28,7 @@ export function fetch_read_receipts(message_id: number): void {
     const message = message_store.get(message_id);
     assert(message !== undefined, "message is undefined");
 
-    if (message.sender_email === "notification-bot@zulip.com") {
+    if (message.sender_email === "notification-bot@metarealm.com") {
         $("#read_receipts_modal .read_receipts_info").text(
             $t({
                 defaultMessage: "Read receipts are not available for Notification Bot messages.",

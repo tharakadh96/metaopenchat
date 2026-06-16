@@ -460,7 +460,7 @@ export function send_test_notification(content: string): void {
         {
             id: Math.random(),
             type: "test-notification",
-            sender_email: "notification-bot@zulip.com",
+            sender_email: "notification-bot@metarealm.com",
             sender_full_name: "Notification Bot",
             display_reply_to: "Notification Bot",
             content,

@@ -1,0 +1,15 @@
+.git
+.gitignore
+var/uploads
+var/log
+*.log
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+node_modules
+.venv
+venv
+Vagrantfile
+docs/
+api_docs/

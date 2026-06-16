@@ -38,13 +38,13 @@ def register_development_user(request: HttpRequest) -> HttpResponse:
     realm = get_realm_from_request(request)
     if realm is None:  # nocoverage
         return HttpResponseRedirect(
-            f"{settings.EXTERNAL_URI_SCHEME}{settings.REALM_HOSTS['zulip']}/devtools/register_user/",
+            f"{settings.EXTERNAL_URI_SCHEME}{settings.REALM_HOSTS['metaopenchat']}/devtools/register_user/",
             status=307,
         )
 
     count = UserProfile.objects.count()
     name = f"user-{count}"
-    email = f"{name}@zulip.com"
+    email = f"{name}@metarealm.com"
     prereg = create_preregistration_user(email, realm, password_required=False)
     activation_url = create_confirmation_link(prereg, Confirmation.USER_REGISTRATION)
     key = activation_url.split("/")[-1]
@@ -58,7 +58,7 @@ def register_development_user(request: HttpRequest) -> HttpResponse:
 def register_development_realm(request: HttpRequest) -> HttpResponse:
     count = UserProfile.objects.count()
     name = f"user-{count}"
-    email = f"{name}@zulip.com"
+    email = f"{name}@metarealm.com"
     realm_name = f"realm-{count}"
     realm_type = Realm.ORG_TYPES["business"]["id"]
     realm_default_language = "en"

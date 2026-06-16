@@ -96,7 +96,7 @@ To learn more, check out our [using Zulip for a class guide]({getting_started_ur
         else:
             getting_started_string = _("""
 To learn more, check out our [getting started guide]({getting_started_url})!
-""").format(getting_started_url="/help/getting-started-with-zulip")
+""").format(getting_started_url="/help/")
 
         organization_setup_string = ""
         # Add extra content on setting up a new organization for administrators.
@@ -107,7 +107,7 @@ We also have a guide for [setting up Zulip for a class]({organization_setup_url}
 """).format(organization_setup_url="/help/setting-up-zulip-for-a-class")
             else:
                 organization_setup_string = _("""
-We also have a guide for [moving your organization to Zulip]({organization_setup_url}).
+We also have a guide for [moving your organization to meta]({organization_setup_url}).
 """).format(organization_setup_url="/help/moving-to-zulip")
 
         demo_organization_warning_string = ""
@@ -134,9 +134,7 @@ I've kicked off some conversations to help you get started. You can find
 them in your [Inbox](/#inbox).
 """)
 
-        navigation_tour_video_string = _("""
-You can always come back to the [Welcome to Zulip video]({navigation_tour_video_url}) for a quick app overview.
-""").format(navigation_tour_video_url=settings.NAVIGATION_TOUR_VIDEO_URL)
+        navigation_tour_video_string = ""
 
         welcome_bot_custom_message_string = ""
         # Add welcome bot custom message.
@@ -146,7 +144,7 @@ You can always come back to the [Welcome to Zulip video]({navigation_tour_video_
             )
 
         content = _("""
-Hello, and welcome to Zulip!👋 {inform_about_tracked_onboarding_messages_text}
+Hello, and welcome to meta!👋 {inform_about_tracked_onboarding_messages_text}
 
 {getting_started_text} {organization_setup_text}
 
@@ -385,7 +383,7 @@ For example, this message is in the “{topic_name}” topic in the
 and above.
 """).format(
         zulip_discussion_channel_name=channel_name_map[OnboardingMessageTypeEnum.welcome_to_zulip],
-        topic_name=_("welcome to Zulip!"),
+        topic_name=_("welcome to meta!"),
     )
 
     content2_of_welcome_to_zulip_topic_name = _("""
@@ -437,7 +435,7 @@ Link to a conversation: #**{zulip_discussion_channel_name}>{topic_name}**
 """)
     ).format(
         zulip_discussion_channel_name=channel_name_map[OnboardingMessageTypeEnum.welcome_to_zulip],
-        topic_name=_("welcome to Zulip!"),
+        topic_name=_("welcome to meta!"),
     )
 
     content1_of_greetings_topic_name = _("""
@@ -528,7 +526,7 @@ This **greetings** topic is a great place to say “hi” :wave: to your teammat
         welcome_messages += [
             {
                 "channel_name": welcome_to_zulip_channel_name,
-                "topic_name": _("welcome to Zulip!"),
+                "topic_name": _("welcome to meta!"),
                 "content": content,
             }
             for content in [

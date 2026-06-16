@@ -45,7 +45,7 @@ const stream_ids_with_custom_notifications = new Set<number>();
 const DESKTOP_NOTIFICATIONS_BANNER: banners.Banner = {
     intent: "warning",
     label: $t({
-        defaultMessage: "Zulip needs your permission to enable desktop notifications.",
+        defaultMessage: "meta needs your permission to enable desktop notifications.",
     }),
     buttons: [
         {
